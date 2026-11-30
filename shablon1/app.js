@@ -1,3 +1,4 @@
+import {setupShop} from '../assets/locker-shop/shop.js';
 import './quote-quiz.js';
 import './motion.js';
 import {TYPES,COLORS,PRESETS,normalize,selection,layoutOptions,specification,renderLocker} from './configurator.mjs';
@@ -13,7 +14,8 @@ let state=selection({});
 let includeConfiguration=false;
 try {state=selection(JSON.parse(localStorage.getItem(storageKey))||{});} catch {}
 const requestedModel=new URLSearchParams(location.search).get('model');
-if(root&&/^[0-5]$/.test(requestedModel)){const preset=PRESETS[Number(requestedModel)];state=selection({...state,...preset,type:preset.type||'standard',mode:'layout',bench:false});}
+const params=new URLSearchParams(location.search);
+if(root&&/^[0-5]$/.test(requestedModel)){const preset=PRESETS[Number(requestedModel)];state=selection({...state,...preset,sections:params.get('sections')||preset.sections,quantity:params.get('quantity')||state.quantity,type:preset.type||'standard',mode:'layout',bench:false});}
 const plural=new Intl.PluralRules('ru');
 const places=n=>`${n} ${{one:'место',few:'места',many:'мест',other:'места'}[plural.select(n)]}`;
 const layoutLabel=s=>s.individual?'Индивидуальная компоновка':s.type==='sport'?`${s.sections} секц., встроенное сиденье`:`${s.sections} секц., ${s.tiers} яр.`;
@@ -121,14 +123,14 @@ document.querySelector('#quote-configuration')?.addEventListener('click',()=>{
   summary.textContent=specification(state);
 });
 document.querySelector('#remove-config')?.addEventListener('click',()=>{includeConfiguration=false;attached.hidden=true;summary.textContent='';});
-direction.addEventListener('change',()=>{
+direction?.addEventListener('change',()=>{
   if(direction.value!=='Шкафчики для раздевалок'){includeConfiguration=false;attached.hidden=true;summary.textContent='';}
 });
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{
   direction.value=link.dataset.service;includeConfiguration=false;attached.hidden=true;summary.textContent='';
 }));
 document.querySelectorAll('[data-topic]').forEach(link=>link.addEventListener('click',()=>{direction.value='Шкафчики для раздевалок';if(!project.value.trim()) project.value=link.dataset.topic;}));
-form.addEventListener('submit',event=>event.preventDefault());
+form?.addEventListener('submit',event=>event.preventDefault());
 document.querySelectorAll('.mobile-nav,.services-nav').forEach(menu=>{
   menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
@@ -150,3 +152,5 @@ if (enquiry) {
   enquiry.querySelector('.dialog-close').onclick = () => enquiry.close();
   enquiry.querySelector('form').onsubmit = event => event.preventDefault();
 }
+
+setupShop({selection,renderLocker,presets:PRESETS});
