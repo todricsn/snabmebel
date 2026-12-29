@@ -66,3 +66,8 @@ html.dialog-open{overflow-y:hidden;scrollbar-gutter:stable}.model-request-dialog
 .locks-intro{padding-bottom:0}.locks-intro + .section{padding-top:clamp(24px,3vw,44px)}.client-signs{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center}.client-signs img{max-width:42%}
 
 #locker-projects{scroll-margin-top:140px}.locker-project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}.locker-project-grid figure{margin:0}.locker-project-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.locker-project-grid figcaption{margin-top:10px;font-weight:600}@media(max-width:800px){.locker-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.office-line>a{white-space:nowrap}.office-line>span{line-height:1.45}
+.messengers a.max-mark{display:grid;place-items:center;padding:0;flex-shrink:0}
+#snab-max{display:block;font-size:14px;line-height:1.55;padding:4px 0;scroll-margin-block:150px}
+#snab-max:target{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
